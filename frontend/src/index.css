@@ -1,0 +1,177 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* KaamKaj Design System - Professional Internal Tool Aesthetic */
+
+@layer base {
+  :root {
+    /* Core Background & Foreground */
+    --background: 0 0% 99%;
+    --foreground: 222 47% 11%;
+    
+    /* Card surfaces */
+    --card: 0 0% 100%;
+    --card-foreground: 222 47% 11%;
+    
+    /* Popover */
+    --popover: 0 0% 100%;
+    --popover-foreground: 222 47% 11%;
+    
+    /* Primary - Deep Slate Blue (Professional, Calm) */
+    --primary: 222 47% 20%;
+    --primary-foreground: 210 40% 98%;
+    
+    /* Secondary - Soft Slate */
+    --secondary: 215 20% 95%;
+    --secondary-foreground: 222 47% 20%;
+    
+    /* Muted - For subtle backgrounds */
+    --muted: 220 14% 96%;
+    --muted-foreground: 220 9% 46%;
+    
+    /* Accent - Warm Amber (Action, Focus) */
+    --accent: 38 92% 50%;
+    --accent-foreground: 38 92% 10%;
+    
+    /* Destructive */
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 100%;
+    
+    /* Borders & Inputs */
+    --border: 220 13% 91%;
+    --input: 220 13% 91%;
+    --ring: 222 47% 20%;
+    
+    --radius: 0.5rem;
+    
+    /* Status Colors - Calm & Meaningful */
+    --status-created: 220 14% 96%;
+    --status-created-text: 220 9% 40%;
+    --status-progress: 217 91% 60%;
+    --status-progress-text: 217 91% 20%;
+    --status-review: 38 92% 50%;
+    --status-review-text: 38 92% 15%;
+    --status-completed: 142 71% 45%;
+    --status-completed-text: 142 71% 15%;
+    
+    /* Sidebar */
+    --sidebar-background: 220 14% 98%;
+    --sidebar-foreground: 222 47% 20%;
+    --sidebar-primary: 222 47% 20%;
+    --sidebar-primary-foreground: 0 0% 98%;
+    --sidebar-accent: 220 14% 94%;
+    --sidebar-accent-foreground: 222 47% 20%;
+    --sidebar-border: 220 13% 91%;
+    --sidebar-ring: 222 47% 20%;
+    
+    /* Custom Shadows */
+    --shadow-sm: 0 1px 2px 0 hsl(220 13% 20% / 0.03);
+    --shadow-md: 0 4px 6px -1px hsl(220 13% 20% / 0.05), 0 2px 4px -2px hsl(220 13% 20% / 0.05);
+    --shadow-lg: 0 10px 15px -3px hsl(220 13% 20% / 0.08), 0 4px 6px -4px hsl(220 13% 20% / 0.05);
+    --shadow-card: 0 1px 3px 0 hsl(220 13% 20% / 0.04), 0 1px 2px -1px hsl(220 13% 20% / 0.04);
+    
+    /* Gradients */
+    --gradient-hero: linear-gradient(135deg, hsl(222 47% 20%) 0%, hsl(222 47% 30%) 100%);
+    --gradient-subtle: linear-gradient(180deg, hsl(220 14% 98%) 0%, hsl(220 14% 96%) 100%);
+  }
+
+  .dark {
+    --background: 222 47% 6%;
+    --foreground: 210 40% 98%;
+    --card: 222 47% 8%;
+    --card-foreground: 210 40% 98%;
+    --popover: 222 47% 8%;
+    --popover-foreground: 210 40% 98%;
+    --primary: 210 40% 98%;
+    --primary-foreground: 222 47% 11%;
+    --secondary: 217 33% 17%;
+    --secondary-foreground: 210 40% 98%;
+    --muted: 217 33% 17%;
+    --muted-foreground: 215 20% 65%;
+    --accent: 38 92% 50%;
+    --accent-foreground: 38 92% 10%;
+    --destructive: 0 62% 30%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 217 33% 17%;
+    --input: 217 33% 17%;
+    --ring: 212 27% 84%;
+    --sidebar-background: 222 47% 8%;
+    --sidebar-foreground: 210 40% 98%;
+    --sidebar-primary: 210 40% 98%;
+    --sidebar-primary-foreground: 222 47% 11%;
+    --sidebar-accent: 217 33% 17%;
+    --sidebar-accent-foreground: 210 40% 98%;
+    --sidebar-border: 217 33% 17%;
+    --sidebar-ring: 212 27% 84%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  
+  html {
+    font-family: 'Inter', system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+  }
+  
+  /* Typography Scale */
+  h1 {
+    @apply text-3xl font-semibold tracking-tight;
+  }
+  
+  h2 {
+    @apply text-2xl font-semibold tracking-tight;
+  }
+  
+  h3 {
+    @apply text-xl font-medium;
+  }
+  
+  h4 {
+    @apply text-lg font-medium;
+  }
+}
+
+@layer utilities {
+  /* Status Badge Utilities */
+  .status-created {
+    @apply bg-[hsl(var(--status-created))] text-[hsl(var(--status-created-text))];
+  }
+  
+  .status-progress {
+    @apply bg-[hsl(var(--status-progress)/0.12)] text-[hsl(var(--status-progress-text))];
+  }
+  
+  .status-review {
+    @apply bg-[hsl(var(--status-review)/0.12)] text-[hsl(var(--status-review-text))];
+  }
+  
+  .status-completed {
+    @apply bg-[hsl(var(--status-completed)/0.12)] text-[hsl(var(--status-completed-text))];
+  }
+  
+  /* Card Hover Effect */
+  .card-hover {
+    @apply transition-all duration-200 hover:shadow-md hover:border-border/80;
+  }
+  
+  /* Subtle gradient background */
+  .bg-gradient-subtle {
+    background: var(--gradient-subtle);
+  }
+  
+  /* Focus ring */
+  .focus-ring {
+    @apply focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2;
+  }
+}
