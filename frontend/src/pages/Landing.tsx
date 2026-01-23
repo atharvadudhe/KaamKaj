@@ -160,8 +160,10 @@ export default function Landing() {
         <div className="container">
           <div className="flex flex-col md:flex-row items-center justify-between gap-4">
             <div className="flex items-center gap-2">
-              <div className="w-7 h-7 rounded-lg bg-primary flex items-center justify-center">
-                <span className="text-xs font-bold text-primary-foreground">K</span>
+              <div className="w-7 h-7 rounded-lg bg-white flex items-center justify-center">
+                <span className="text-xs font-bold text-white">
+                  <img src="/logo.png" alt="" />
+                </span>
               </div>
               <span className="font-medium">KaamKaj</span>
             </div>

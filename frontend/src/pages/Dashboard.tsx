@@ -14,9 +14,13 @@ import { Search, Filter } from "lucide-react";
 import { useQuery } from "@tanstack/react-query";
 import api from "../api/axios";
 import { useAuth } from "../context/AuthContext";
+import { useState } from "react";
 
 export default function Dashboard() {
   const { user } = useAuth();
+  const [searchQuery, setSearchQuery] = useState("");
+  const [statusFilter, setStatusFilter] = useState("all");
+  const [assigneeFilter, setAssigneeFilter] = useState("all");
 
   const { data: tasksData, isLoading } = useQuery({
     queryKey: ["tasks"],
@@ -28,11 +32,29 @@ export default function Dashboard() {
 
   const tasks = tasksData || [];
 
+  const assignees = Array.from(new Set(tasks.map(t => t.assignedTo.name))) as string[];
+
+  const statusMap = {
+    created: "CREATED",
+    in_progress: "IN_PROGRESS",
+    review: "REVIEW",
+    completed: "COMPLETED"
+  };
+
+  const filteredTasks = tasks.filter(task => {
+    const matchesSearch = searchQuery === "" ||
+      task.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
+      task.description.toLowerCase().includes(searchQuery.toLowerCase());
+    const matchesStatus = statusFilter === "all" || task.status === statusMap[statusFilter];
+    const matchesAssignee = assigneeFilter === "all" || task.assignedTo.name === assigneeFilter;
+    return matchesSearch && matchesStatus && matchesAssignee;
+  });
+
   const tasksByStatus = {
-    IN_PROGRESS: tasks.filter((t) => t.status === "IN_PROGRESS"),
-    REVIEW: tasks.filter((t) => t.status === "REVIEW"),
-    CREATED: tasks.filter((t) => t.status === "CREATED"),
-    COMPLETED: tasks.filter((t) => t.status === "COMPLETED"),
+    IN_PROGRESS: filteredTasks.filter((t) => t.status === "IN_PROGRESS"),
+    REVIEW: filteredTasks.filter((t) => t.status === "REVIEW"),
+    CREATED: filteredTasks.filter((t) => t.status === "CREATED"),
+    COMPLETED: filteredTasks.filter((t) => t.status === "COMPLETED"),
   };
 
   return (
@@ -54,10 +76,12 @@ export default function Dashboard() {
               <Input
                 placeholder="Search tasks..."
                 className="pl-9 h-10"
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
               />
             </div>
             <div className="flex gap-2">
-              <Select defaultValue="all">
+              <Select value={statusFilter} onValueChange={setStatusFilter}>
                 <SelectTrigger className="w-[140px] h-10">
                   <Filter className="w-4 h-4 mr-2" />
                   <SelectValue placeholder="Status" />
@@ -70,15 +94,17 @@ export default function Dashboard() {
                   <SelectItem value="completed">Completed</SelectItem>
                 </SelectContent>
               </Select>
-              <Select defaultValue="all">
+              <Select value={assigneeFilter} onValueChange={setAssigneeFilter}>
                 <SelectTrigger className="w-[140px] h-10">
                   <SelectValue placeholder="Assignee" />
                 </SelectTrigger>
                 <SelectContent>
                   <SelectItem value="all">All Assignees</SelectItem>
-                  <SelectItem value="john">John Doe</SelectItem>
-                  <SelectItem value="jane">Jane Smith</SelectItem>
-                  <SelectItem value="mike">Mike Johnson</SelectItem>
+                  {assignees.map((assignee) => (
+                    <SelectItem key={assignee} value={assignee}>
+                      {assignee}
+                    </SelectItem>
+                  ))}
                 </SelectContent>
               </Select>
             </div>
@@ -144,7 +170,7 @@ export default function Dashboard() {
         </main>
 
         <div className="hidden lg:block w-[350px] shrink-0">
-          <RightPanel role={user?.role} tasks={tasks} />
+          <RightPanel role={user?.role as "ADMIN" | "MANAGER" | "EMPLOYEE"} tasks={tasks} />
         </div>
       </div>
     </div>

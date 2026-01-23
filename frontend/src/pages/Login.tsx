@@ -57,8 +57,10 @@ export default function Login() {
         <div className="w-full max-w-sm">
           <div className="lg:hidden mb-8">
             <div className="flex items-center gap-2">
-              <div className="w-9 h-9 rounded-lg bg-primary flex items-center justify-center">
-                <span className="text-sm font-bold text-primary-foreground">K</span>
+              <div className="w-9 h-9 rounded-lg bg-white flex items-center justify-center">
+                <span className="text-sm font-bold text-white">
+                  <img src="/logo.png" alt="" />
+                </span>
               </div>
               <span className="font-semibold text-xl">KaamKaj</span>
             </div>
