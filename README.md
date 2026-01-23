@@ -172,4 +172,4 @@ npm test
 
 ---
 
-Built with ❤️ using modern web technologies
+Built with ❤️ using modern web technologies and lots of ☕️
